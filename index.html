@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cachar Lab Revenue Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy-block">
+        <p class="eyebrow">Cachar Lab Revenue Sheet</p>
+        <h1>Cachar Lab revenue dashboard</h1>
+        <p class="hero-copy">
+          A focused dashboard rebuilt from the latest summary sheet, highlighting hospital performance,
+          manpower mix, targets, and required uplift across the Cachar Lab network.
+        </p>
+      </div>
+      <div class="hero-panel">
+        <p class="panel-label">Workbook scope</p>
+        <div class="hero-panel-grid">
+          <div>
+            <p class="panel-value">11 hospital rows</p>
+            <p class="panel-note">Single summary sheet used for this dashboard</p>
+          </div>
+          <div>
+            <p class="panel-value">Cachar Lab</p>
+            <p class="panel-note">Color palette sourced from your reference image</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <section class="kpi-grid" id="kpiGrid" aria-label="Key metrics"></section>
+
+      <section class="card chart-card">
+        <div class="section-heading">
+            <div>
+              <p class="section-label">Revenue view</p>
+              <h2>Gross revenue by hospital</h2>
+            </div>
+          <p class="section-note">Click a hospital to inspect revenue and manpower details</p>
+        </div>
+        <div id="hospitalChart" class="bar-chart" aria-label="Hospital revenue chart"></div>
+      </section>
+
+      <section class="split-grid">
+        <section class="card chart-card">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Category mix</p>
+              <h2>Revenue by category</h2>
+            </div>
+            <p class="section-note">Click a category to open a detail card</p>
+          </div>
+          <div id="districtChart" class="gap-list" aria-label="Category revenue split"></div>
+        </section>
+
+        <section class="card chart-card">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Workforce mix</p>
+              <h2>Revenue and uplift composition</h2>
+            </div>
+            <p class="section-note">Employee type, target load, and uplift pressure</p>
+          </div>
+          <div class="mix-grid" id="mixGrid"></div>
+        </section>
+      </section>
+
+      <section class="card chart-card">
+        <div class="section-heading">
+            <div>
+            <p class="section-label">Uplift view</p>
+            <h2>Required uplift by hospital</h2>
+          </div>
+          <p class="section-note">Click a hospital to inspect employee-adjusted target pressure</p>
+        </div>
+        <div id="dateChart" class="bar-chart compact-chart" aria-label="Required uplift chart"></div>
+      </section>
+
+      <section class="card table-card">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Hospital detail</p>
+            <h2>Revenue and target table</h2>
+          </div>
+          <p class="section-note">Derived directly from the latest summary workbook</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hospital</th>
+                <th>Category</th>
+                <th>Emp. Type</th>
+                <th>Gross</th>
+                <th>Reg</th>
+                <th>Stipend</th>
+                <th>Total Target</th>
+                <th>Req. Uplift</th>
+                <th>Req. %</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+            <tfoot>
+              <tr id="totalRow"></tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="detailModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close detail card">X</button>
+      <p class="section-label" id="modalEyebrow">Detail</p>
+      <h2 id="modalTitle">Dashboard detail</h2>
+      <p class="modal-subtitle" id="modalSubtitle"></p>
+      <div class="modal-metrics" id="modalMetrics"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
